@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>O Universo Dela 🌹</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="particles-container"></div>
+
+  <!-- TELA 1: SENHA -->
+  <section id="screen-password" class="screen active">
+    <div class="stars-bg"></div>
+    <div class="password-container">
+      <div class="lock-icon">🔒</div>
+      <h1 class="great-vibes title-glow">Para a Mulher Mais Especial</h1>
+      <p class="subtitle-password">Hoje é o Dia das Mulheres. Mas este site não é para todas...</p>
+      <p class="subtitle-password2">Ele é para a mulher mais especial da minha vida.</p>
+      <div class="input-wrapper">
+        <input type="password" id="password-input" placeholder="Digite a senha secreta..." maxlength="20"/>
+        <button id="password-btn" onclick="checkPassword()">✨ Entrar</button>
+      </div>
+      <p id="password-hint" class="hint-text"></p>
+      <div id="error-count-msg" class="error-count-msg"></div>
+    </div>
+  </section>
+
+  <!-- TELA 2: WELCOME -->
+  <section id="screen-welcome" class="screen">
+    <div class="hearts-bg" id="hearts-bg-welcome"></div>
+    <div class="welcome-container">
+      <div class="flowers-deco">🌸🌹🌺</div>
+      <h1 class="great-vibes title-big pulse-glow">Feliz Dia das Mulheres</h1>
+      <div class="welcome-card">
+        <p class="welcome-text">
+          Entre bilhões de mulheres incríveis no mundo, o destino fez a mais especial cruzar o meu caminho.
+        </p>
+        <p class="welcome-text2">
+          Feliz Dia das Mulheres, meu amor. Você é única, forte, linda e a melhor parte da minha vida.
+        </p>
+      </div>
+      <button class="btn-romantic" onclick="goToScreen('screen-love')">❤️ Continuar</button>
+    </div>
+  </section>
+
+  <!-- TELA 3: O QUE EU AMO EM VOCÊ -->
+  <section id="screen-love" class="screen">
+    <div class="screen-bg-gradient bg-purple"></div>
+    <div class="love-container">
+      <h2 class="great-vibes section-title">O que eu amo em você</h2>
+      <p class="section-subtitle">Clique em cada cartão para descobrir ✨</p>
+      <div class="cards-grid" id="love-cards">
+        <div class="love-card" onclick="openCard(this)" data-msg="Seu sorriso tem o poder de transformar qualquer dia ruim no melhor dia do mundo. É impossível não se apaixonar toda vez que você sorri.">
+          <div class="card-front">💌<br/><span>Seu Sorriso</span></div>
+          <div class="card-back"></div>
+        </div>
+        <div class="love-card" onclick="openCard(this)" data-msg="Seu jeito único de ser — a forma como você fala, ri, pensa — é o que me faz querer ficar do seu lado para sempre.">
+          <div class="card-front">✨<br/><span>Seu Jeito</span></div>
+          <div class="card-back"></div>
+        </div>
+        <div class="love-card" onclick="openCard(this)" data-msg="Sua força me inspira todos os dias. Você enfrenta tudo com uma coragem que só mulheres incríveis têm.">
+          <div class="card-front">💪<br/><span>Sua Força</span></div>
+          <div class="card-back"></div>
+        </div>
+        <div class="love-card" onclick="openCard(this)" data-msg="Você é linda de um jeito que vai muito além do que os olhos podem ver. Sua beleza irradia de dentro para fora.">
+          <div class="card-front">🌹<br/><span>Sua Beleza</span></div>
+          <div class="card-back"></div>
+        </div>
+        <div class="love-card" onclick="openCard(this)" data-msg="Cada momento ao seu lado é um presente. Sua companhia é o lugar mais seguro e feliz que eu já encontrei.">
+          <div class="card-front">🌙<br/><span>Sua Companhia</span></div>
+          <div class="card-back"></div>
+        </div>
+        <div class="love-card" onclick="openCard(this)" data-msg="Seu coração é puro, generoso e cheio de amor. Ser amado por você é a maior conquista da minha vida.">
+          <div class="card-front">💖<br/><span>Seu Coração</span></div>
+          <div class="card-back"></div>
+        </div>
+      </div>
+      <button class="btn-romantic" id="love-next-btn" style="display:none;" onclick="goToScreen('screen-timeline')">📅 Nossa linha do tempo</button>
+    </div>
+    <div id="card-modal" class="card-modal" onclick="closeCardModal()">
+      <div class="card-modal-inner" onclick="event.stopPropagation()">
+        <div class="card-modal-emoji" id="modal-emoji"></div>
+        <p id="modal-msg"></p>
+        <button onclick="closeCardModal()">💗 Fechar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 4: LINHA DO TEMPO -->
+  <section id="screen-timeline" class="screen">
+    <div class="screen-bg-gradient bg-dark"></div>
+    <div class="timeline-container">
+      <h2 class="great-vibes section-title">Nossa História 💞</h2>
+      <p class="section-subtitle">Cada momento que nos trouxe até aqui...</p>
+      <div class="timeline">
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <div class="timeline-emoji">🌟</div>
+            <h3>18 de Novembro de 2025</h3>
+            <p class="timeline-date">O começo de tudo</p>
+            <p>O universo conspirou para que dois corações se encontrassem. Foi aí que a nossa história começou a ser escrita.</p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <div class="timeline-emoji">☕</div>
+            <h3>Primeiro Encontro</h3>
+            <p class="timeline-date">Um momento inesquecível</p>
+            <p>Aquele dia em que o tempo parou e eu soube que você era especial. Um momento que guardo para sempre no coração.</p>
+          </div>
+        </div>
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <div class="timeline-emoji">💑</div>
+            <h3>Primeiro "Eu te amo"</h3>
+            <p class="timeline-date">As palavras mais bonitas</p>
+            <p>Quando finalmente disse o que meu coração já sabia há tanto tempo. Três palavras que mudaram tudo.</p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <div class="timeline-emoji">🌹</div>
+            <h3>Hoje — 8 de Março</h3>
+            <p class="timeline-date">Dia das Mulheres</p>
+            <p>E aqui estamos, escrevendo mais um capítulo bonito dessa história que é só nossa. E ainda temos muitos capítulos pela frente.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="counter-box">
+        <h3 class="great-vibes counter-title">Estamos juntos há...</h3>
+        <div class="counter-values">
+          <div class="counter-item">
+            <span id="count-days" class="count-num">0</span>
+            <span class="count-label">dias</span>
+          </div>
+          <div class="counter-dot">•</div>
+          <div class="counter-item">
+            <span id="count-hours" class="count-num">00</span>
+            <span class="count-label">horas</span>
+          </div>
+          <div class="counter-dot">•</div>
+          <div class="counter-item">
+            <span id="count-minutes" class="count-num">00</span>
+            <span class="count-label">minutos</span>
+          </div>
+          <div class="counter-dot">•</div>
+          <div class="counter-item">
+            <span id="count-seconds" class="count-num">00</span>
+            <span class="count-label">segundos</span>
+          </div>
+        </div>
+        <p class="counter-sub">desde 18 de novembro de 2025 — de amor e cumplicidade ❤️</p>
+      </div>
+
+      <button class="btn-romantic" onclick="goToScreen('screen-promise')">💝 Ver a surpresa</button>
+    </div>
+  </section>
+
+  <!-- TELA 5: PROMESSA -->
+  <section id="screen-promise" class="screen">
+    <div class="screen-bg-gradient bg-deep"></div>
+    <div class="promise-container">
+      <div class="promise-icon-wrap">
+        <span class="promise-big-icon">💍</span>
+      </div>
+      <h2 class="great-vibes section-title">Uma Promessa para Você</h2>
+      <div id="promise-reveal" class="promise-hidden">
+        <button class="btn-romantic btn-sparkle" onclick="revealPromise()">✨ Clique para ver o que eu prometo para você</button>
+      </div>
+      <div id="promise-text" class="promise-text-box" style="display:none;">
+        <div class="promise-lines">
+          <p>🌹 Hoje eu não tenho um presente material...</p>
+          <p>💜 Mas prometo, todos os dias, dar o meu melhor para te fazer feliz.</p>
+          <p>✨ Prometo estar ao seu lado nos dias de sol e nos dias de tempestade.</p>
+          <p>💑 Prometo te amar com tudo que eu tenho e com tudo que eu sou.</p>
+          <p>🌙 Prometo que você nunca vai dormir sem saber o quanto é amada.</p>
+          <p>❤️ Prometo que a nossa história vai continuar sendo linda.</p>
+        </div>
+        <div class="promise-signature">— Com todo o meu amor, Gabriel 💌</div>
+        <button class="btn-romantic" onclick="goToScreen('screen-final')">💗 Ir para o final</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 6: FINAL -->
+  <section id="screen-final" class="screen">
+    <div id="hearts-rain"></div>
+    <div class="final-container">
+      <div class="final-flowers">🌹🌸🌺🌹🌸</div>
+      <h1 class="great-vibes final-title">Carmen Vitória</h1>
+      <h2 class="great-vibes final-subtitle">Freitas Borges</h2>
+      <div class="final-divider">✦ ✦ ✦</div>
+      <p class="final-text">Você não é apenas uma mulher incrível...</p>
+      <p class="final-text bold-text">você é a minha mulher incrível.</p>
+      <p class="final-msg">Feliz Dia das Mulheres ❤️</p>
+      <p class="final-sign">Com amor eterno, <span class="name-gabriel">Gabriel</span></p>
+      <div class="love-btn-wrapper">
+        <button class="btn-love" id="love-click-btn" onclick="clickLove()">💌 Clique se você me ama</button>
+        <div id="love-response" class="love-response" style="display:none;">
+          <div class="love-burst">❤️</div>
+          <p>Eu sabia ❤️</p>
+          <p class="love-response-sub">Saiba que você faz muito mais do que apenas palavras podem expressar. Você é para sempre o amor da minha vida.</p>
+        </div>
+      </div>
+      <div class="final-counter-small">
+        <span>⏱ Juntos há: </span>
+        <span id="final-count"></span>
+      </div>
+    </div>
+  </section>
+<script src="script.js"></script>
+</body>
+</html>
